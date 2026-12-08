@@ -232,6 +232,13 @@ main, .bar { position: relative; z-index: 1; }
 .bar { position: fixed; top: 0; left: 0; right: 0; z-index: 30; display: flex; align-items: center; justify-content: flex-end; gap: 8px;
   padding-top: calc(14px + env(safe-area-inset-top, 0px)); padding-bottom: 14px; pointer-events: none; }
 .bar > * { pointer-events: auto; }
+.btn.son { padding: 11px 13px; gap: 0; }
+.btn.son .eq { position: relative; display: inline-flex; align-items: flex-end; gap: 2px; width: 15px; height: 14px; }
+.btn.son .eq i { width: 3px; height: 30%; background: currentColor; border-radius: 1px; transition: height .3s; }
+.btn.son.on .eq i { animation: eq 1s ease-in-out infinite; }
+.btn.son.on .eq i:nth-child(2) { animation-delay: -.35s; } .btn.son.on .eq i:nth-child(3) { animation-delay: -.7s; }
+@keyframes eq { 0%, 100% { height: 25%; } 50% { height: 100%; } }
+.btn.son:not(.on) .eq::after { content: ""; position: absolute; left: -3px; top: 6px; width: 21px; height: 1.5px; background: currentColor; transform: rotate(-45deg); }
 .progress { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; pointer-events: none; }
 .progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--line-b), var(--rose)); transform-origin: left; transform: scaleX(0); }
 .btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; font-family: var(--body); font-weight: 500; font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
@@ -685,6 +692,7 @@ main, .bar { position: relative; z-index: 1; }
 <header class="bar gut">
   <button class="btn glass js-edit" type="button" aria-expanded="false" hidden=""><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M10.5 2.5l3 3L6 13H3v-3z"></path></svg><span>Éditer</span></button>
   <button class="btn glass js-fond" type="button" aria-expanded="false" hidden=""><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="2" y="2.5" width="12" height="11" rx="2"></rect><path d="M2.5 11l3.5-3.5 3 3 2-2 2.5 2.5"></path><circle cx="10.5" cy="5.5" r="1"></circle></svg><span>Style</span></button>
+  <button class="btn glass son js-son" type="button" aria-label="Lancer la musique" hidden=""><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
   <a class="btn js-dl" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 2v8m0 0L4.5 6.5M8 10l3.5-3.5M2.5 13.5h11"></path></svg><span>Télécharger</span></a>
   <div class="progress"><i class="js-progress"></i></div>
 </header>
@@ -722,7 +730,7 @@ main, .bar { position: relative; z-index: 1; }
   <div class="lb-bot"><button type="button" class="js-prev">← Préc.</button><span class="lcap"></span><button type="button" class="js-next">Suiv. →</button></div>
 </div>
 
-<script>window.__MEDIA={"368c33b9f22b10e7de35bfe029071d59":"368c33b9f22b10e7de35bfe029071d59.jpg","20fb1795c1d513df8f4092a9278e8d38":"20fb1795c1d513df8f4092a9278e8d38.jpg","622a9233c22cb812d24d946972912c5e":"622a9233c22cb812d24d946972912c5e.jpg","68f6d46a592042f6b93e47b779662cbe":"68f6d46a592042f6b93e47b779662cbe.jpg","0e679ba0f6da24110212baf2dbfda77a":"0e679ba0f6da24110212baf2dbfda77a.jpg","6a950c62eb736baf156b9de6df09420f":"6a950c62eb736baf156b9de6df09420f.jpg","a4e209d5ba84389c15a0a292f687769c":"a4e209d5ba84389c15a0a292f687769c.jpg","df7c8ebec9096fbf2714b196320e10b5":"df7c8ebec9096fbf2714b196320e10b5.jpg","bd6782f18a2184ce6abf41eb968d7f30":"bd6782f18a2184ce6abf41eb968d7f30.jpg","91841b051c8f4ae1294406622e7227ec":"91841b051c8f4ae1294406622e7227ec.jpg","48a60bc78704c4c3abe7ad4fb20ccdc0":"48a60bc78704c4c3abe7ad4fb20ccdc0.jpg","14ee954e608cc6268aef348aac6b19c6":"14ee954e608cc6268aef348aac6b19c6.jpg","f4f68ce3226d7a4252c130ab5fbc2632":"f4f68ce3226d7a4252c130ab5fbc2632.jpg","c78486d8fc00009478b70b88f5451ef0":"c78486d8fc00009478b70b88f5451ef0.otf"}</script><script type="application/json" id="galerie-data">{"demo":{"theme":"classique","scene":"fil","format":"express","marie1":"Mariama","marie2":"Nasser","date":"Samedi 28 novembre 2026","jour":"28 · 11","annee":"2026","ville":"Arpajon","lieu":"Le Voilier 91","lienLightroom":"https://adobe.ly/4l7vwwr","totalPhotos":220,"dispoJusquau":"3 mois","instagram":"atbvisual","fond":"theme","mot":"Merci de nous avoir ouvert les portes de votre histoire. Cette page n'en garde qu'un avant-goût : l'album complet, en haute définition, vous attend sur ce lien.","signature":"Tidiane","recits":{"journee":{"prologue":"Il y a des journées qu'on vit, et d'autres qu'on raconte toute une vie. Voici la vôtre, chapitre après chapitre.","chapitres":[{"dessin":"bouquet","titre":"L'attente","wit":"Avant le grand oui, le grand ouf.","ton":[32,28],"recit":"Ce matin-là, la maison sentait le jasmin et le café trop fort. Entre les rires des cousines et les mains qui tremblaient un peu, chaque bouton de la robe se fermait comme on tourne une page. Devant le miroir, {m1} ne voyait plus une fiancée : elle voyait une mariée.","photos":["La robe","Le voile","Les derniers détails"]},{"dessin":"regard","titre":"Le premier regard","wit":"Un regard, et le temps s'arrête.","ton":[12,22],"recit":"{m2} attendait, dos tourné, le cœur battant plus fort que les tambours. Quand il s'est retourné, il n'a rien dit : ses yeux ont parlé pour lui. Autour d'eux, plus personne n'osait respirer.","photos":["Le premier regard","L'émotion"]},{"dessin":"bagues","titre":"Le oui","wit":"Trois lettres. Une vie entière.","ton":[210,18],"recit":"Les familles serraient les rangs, et les mouchoirs. La question a été posée, la réponse a fusé, plus vite et plus fort que prévu. Deux signatures plus tard, il n'y avait plus deux histoires, mais une seule.","photos":["Le oui","Les alliances","La signature"]},{"dessin":"coeur","titre":"La pluie de pétales","wit":"Il pleuvait… du bonheur.","ton":[340,20],"recit":"Sur les marches, les youyous ont éclaté comme un orage d'été. Les pétales tombaient sur leurs épaules, dans leurs cheveux, sur les sourires de tous ceux qui les aiment. Ce jour-là, même le ciel avait choisi son camp.","photos":["La sortie","Les pétales","Les familles"]},{"dessin":"couple","titre":"Vous deux","wit":"Golden hour ? Non : golden vous.","ton":[140,14],"recit":"Puis le monde s'est fait plus petit, juste assez grand pour deux. Une main dans une main, un front contre une épaule, quelques mots chuchotés que personne n'a entendus. La lumière, elle, a tout vu, et elle a été douce.","photos":["Main dans la main","Complicité","Le dernier rayon"]},{"dessin":"coupes","titre":"La nuit","wit":"Santé, bonheur… et encore une danse.","ton":[255,20],"recit":"Les portes se sont ouvertes sur une salle debout, et ils sont entrés comme on entre dans une légende. Il y a eu les discours qui font rire, ceux qui font pleurer, et cette première danse où le temps a encore triché.","photos":["L'entrée","Première danse","La piste"]}]},"express":{"prologue":"Certaines histoires n'ont besoin que de quelques heures pour devenir éternelles. La vôtre tient en un après-midi, et elle durera toute une vie.","chapitres":[{"dessin":"regard","titre":"Les préparatifs","wit":"une journée, une éternité.","ton":[24,24],"recit":"","photos":[{"cap":"P5A3973","id":"20fb1795c1d513df8f4092a9278e8d38"},{"cap":"P5A3944","id":"622a9233c22cb812d24d946972912c5e"},{"cap":"P5A4179","id":"68f6d46a592042f6b93e47b779662cbe"}]},{"dessin":"bagues","titre":"Le oui devant les hommes","wit":"Trois lettres. Une vie entière.","ton":[210,18],"recit":"Quelques rangs de chaises, des dorures, et ce silence juste avant la réponse. Puis le oui devant les hommes les prières et les applaudissements à faire trembler la salle des mariages.","photos":[{"cap":"IMG 1547","id":"0e679ba0f6da24110212baf2dbfda77a"},{"cap":"IMG 1559","id":"6a950c62eb736baf156b9de6df09420f"},{"cap":"IMG 1565","id":"a4e209d5ba84389c15a0a292f687769c"}]},{"dessin":"coeur","titre":"La sortie","wit":"Il pleuvait… du bonheur.","ton":[340,20],"recit":"Sur les marches, les pétales ont volé et les téléphones se sont levés. Les familles ont posé pour la postérité, et en quelques minutes, deux noms sont devenus une seule famille.","photos":[{"cap":"P5A9814","id":"df7c8ebec9096fbf2714b196320e10b5"},{"cap":"P5A9904","id":"bd6782f18a2184ce6abf41eb968d7f30"},{"cap":"P5A9912","id":"91841b051c8f4ae1294406622e7227ec"}]},{"dessin":"couple","titre":"Vous deux","wit":"Le temps d'un regard, la ville rien qu'à vous.","ton":[140,14],"recit":"Avant de rejoindre les vôtres, une parenthèse à deux : une rue calme, une lumière douce, et ce sourire que vous n'aviez encore montré à personne.","photos":[{"cap":"P5A9468","id":"48a60bc78704c4c3abe7ad4fb20ccdc0"},{"cap":"P5A9475","id":"14ee954e608cc6268aef348aac6b19c6"},{"cap":"P5A9490","id":"f4f68ce3226d7a4252c130ab5fbc2632"}]}]},"religieux":{"prologue":"Avant les fêtes et les grandes toilettes, il y a la parole donnée, devant Dieu et devant les familles. Voici le jour où deux maisons sont devenues une.","chapitres":[{"dessin":"henne","titre":"Les préparatifs","wit":"Le henné sèche, l'amour reste.","ton":[24,34],"recit":"Dans la chambre, les tantes et les cousines ont pris possession des lieux. Le henné a dessiné ses arabesques sur les mains de {m1}, les tissus ont été dépliés avec soin, et chaque parure a trouvé sa place.","photos":["Le henné","La tenue","Les parures"]},{"dessin":"mosquee","titre":"Le takk","wit":"Deux familles, une seule prière.","ton":[190,16],"recit":"À la mosquée, les hommes des deux familles se sont réunis autour de l'imam. Les noix de cola ont circulé, les engagements ont été prononcés, et les mains se sont levées pour les prières qui ont scellé l'union de {m1} et {m2}.","photos":["La mosquée","Les familles réunies","Les prières"]},{"dessin":"famille","titre":"L'accueil","wit":"La teranga a mis les petits plats dans les grands.","ton":[36,30],"recit":"Les invités sont arrivés par vagues, les boubous ont rivalisé d'élégance, et les plats ont circulé sans jamais s'arrêter. Entre les bénédictions des anciens et les rires des enfants, la maison n'a jamais été aussi pleine.","photos":["Les invités","Les bénédictions","Le repas"]},{"dessin":"porte","titre":"Le jebbalé","wit":"On ne se marie pas seule : on entre dans une famille.","ton":[330,18],"recit":"Le soir venu, {m1} a été conduite vers sa nouvelle demeure. Les aînées ont pris la parole, à voix douce, pour lui confier leurs conseils. Un moment grave et tendre, où l'on comprend que l'amour se transmet aussi.","photos":["Le départ","Les conseils des aînées"]}]}},"fondImage":"","voile":0,"flou":6,"photoOuverture":{"cap":"Ouverture","id":"368c33b9f22b10e7de35bfe029071d59","pos":{"x":28.7,"y":18.7,"z":1}},"couv":{"voile":80,"taille":106,"font":"f:c78486d8fc00009478b70b88f5451ef0","amp":"f:c78486d8fc00009478b70b88f5451ef0","perso":[{"v":"f:c78486d8fc00009478b70b88f5451ef0","nom":"Runiga"},{"v":"f:eb816758f173ea01a4af0219b0704dcb","nom":"Cintarini"},{"v":"f:dcb46e6b70b0d376330591c7e89f03ed","nom":"Moralana DEMO"}],"mise":"edito"}},"coffres":[]}</script>
+<script>window.__MEDIA={"368c33b9f22b10e7de35bfe029071d59":"368c33b9f22b10e7de35bfe029071d59.jpg","20fb1795c1d513df8f4092a9278e8d38":"20fb1795c1d513df8f4092a9278e8d38.jpg","622a9233c22cb812d24d946972912c5e":"622a9233c22cb812d24d946972912c5e.jpg","68f6d46a592042f6b93e47b779662cbe":"68f6d46a592042f6b93e47b779662cbe.jpg","0e679ba0f6da24110212baf2dbfda77a":"0e679ba0f6da24110212baf2dbfda77a.jpg","6a950c62eb736baf156b9de6df09420f":"6a950c62eb736baf156b9de6df09420f.jpg","a4e209d5ba84389c15a0a292f687769c":"a4e209d5ba84389c15a0a292f687769c.jpg","df7c8ebec9096fbf2714b196320e10b5":"df7c8ebec9096fbf2714b196320e10b5.jpg","bd6782f18a2184ce6abf41eb968d7f30":"bd6782f18a2184ce6abf41eb968d7f30.jpg","91841b051c8f4ae1294406622e7227ec":"91841b051c8f4ae1294406622e7227ec.jpg","48a60bc78704c4c3abe7ad4fb20ccdc0":"48a60bc78704c4c3abe7ad4fb20ccdc0.jpg","14ee954e608cc6268aef348aac6b19c6":"14ee954e608cc6268aef348aac6b19c6.jpg","f4f68ce3226d7a4252c130ab5fbc2632":"f4f68ce3226d7a4252c130ab5fbc2632.jpg","92e3ebc5c20775fde75814d4e2ed4aa7":"92e3ebc5c20775fde75814d4e2ed4aa7.mp4","c78486d8fc00009478b70b88f5451ef0":"c78486d8fc00009478b70b88f5451ef0.otf"}</script><script type="application/json" id="galerie-data">{"demo":{"theme":"classique","scene":"fil","format":"express","marie1":"Mariama","marie2":"Nasser","date":"Samedi 28 novembre 2026","jour":"28 · 11","annee":"2026","ville":"Arpajon","lieu":"Le Voilier 91","lienLightroom":"https://adobe.ly/4l7vwwr","totalPhotos":220,"dispoJusquau":"3 mois","instagram":"atbvisual","fond":"theme","mot":"Merci de nous avoir ouvert les portes de votre histoire. Cette page n'en garde qu'un avant-goût : l'album complet, en haute définition, vous attend sur ce lien.","signature":"Tidiane","recits":{"journee":{"prologue":"Il y a des journées qu'on vit, et d'autres qu'on raconte toute une vie. Voici la vôtre, chapitre après chapitre.","chapitres":[{"dessin":"bouquet","titre":"L'attente","wit":"Avant le grand oui, le grand ouf.","ton":[32,28],"recit":"Ce matin-là, la maison sentait le jasmin et le café trop fort. Entre les rires des cousines et les mains qui tremblaient un peu, chaque bouton de la robe se fermait comme on tourne une page. Devant le miroir, {m1} ne voyait plus une fiancée : elle voyait une mariée.","photos":["La robe","Le voile","Les derniers détails"]},{"dessin":"regard","titre":"Le premier regard","wit":"Un regard, et le temps s'arrête.","ton":[12,22],"recit":"{m2} attendait, dos tourné, le cœur battant plus fort que les tambours. Quand il s'est retourné, il n'a rien dit : ses yeux ont parlé pour lui. Autour d'eux, plus personne n'osait respirer.","photos":["Le premier regard","L'émotion"]},{"dessin":"bagues","titre":"Le oui","wit":"Trois lettres. Une vie entière.","ton":[210,18],"recit":"Les familles serraient les rangs, et les mouchoirs. La question a été posée, la réponse a fusé, plus vite et plus fort que prévu. Deux signatures plus tard, il n'y avait plus deux histoires, mais une seule.","photos":["Le oui","Les alliances","La signature"]},{"dessin":"coeur","titre":"La pluie de pétales","wit":"Il pleuvait… du bonheur.","ton":[340,20],"recit":"Sur les marches, les youyous ont éclaté comme un orage d'été. Les pétales tombaient sur leurs épaules, dans leurs cheveux, sur les sourires de tous ceux qui les aiment. Ce jour-là, même le ciel avait choisi son camp.","photos":["La sortie","Les pétales","Les familles"]},{"dessin":"couple","titre":"Vous deux","wit":"Golden hour ? Non : golden vous.","ton":[140,14],"recit":"Puis le monde s'est fait plus petit, juste assez grand pour deux. Une main dans une main, un front contre une épaule, quelques mots chuchotés que personne n'a entendus. La lumière, elle, a tout vu, et elle a été douce.","photos":["Main dans la main","Complicité","Le dernier rayon"]},{"dessin":"coupes","titre":"La nuit","wit":"Santé, bonheur… et encore une danse.","ton":[255,20],"recit":"Les portes se sont ouvertes sur une salle debout, et ils sont entrés comme on entre dans une légende. Il y a eu les discours qui font rire, ceux qui font pleurer, et cette première danse où le temps a encore triché.","photos":["L'entrée","Première danse","La piste"]}]},"express":{"prologue":"Certaines histoires n'ont besoin que de quelques heures pour devenir éternelles. La vôtre tient en un après-midi, et elle durera toute une vie.","chapitres":[{"dessin":"regard","titre":"Les préparatifs","wit":"une journée, une éternité.","ton":[24,24],"recit":"","photos":[{"cap":"P5A3973","id":"20fb1795c1d513df8f4092a9278e8d38"},{"cap":"P5A3944","id":"622a9233c22cb812d24d946972912c5e"},{"cap":"P5A4179","id":"68f6d46a592042f6b93e47b779662cbe"}]},{"dessin":"bagues","titre":"Le oui devant les hommes","wit":"Trois lettres. Une vie entière.","ton":[210,18],"recit":"Quelques rangs de chaises, des dorures, et ce silence juste avant la réponse. Puis le oui devant les hommes les prières et les applaudissements à faire trembler la salle des mariages.","photos":[{"cap":"IMG 1547","id":"0e679ba0f6da24110212baf2dbfda77a"},{"cap":"IMG 1559","id":"6a950c62eb736baf156b9de6df09420f"},{"cap":"IMG 1565","id":"a4e209d5ba84389c15a0a292f687769c"}]},{"dessin":"coeur","titre":"La sortie","wit":"Il pleuvait… du bonheur.","ton":[340,20],"recit":"Sur les marches, les pétales ont volé et les téléphones se sont levés. Les familles ont posé pour la postérité, et en quelques minutes, deux noms sont devenus une seule famille.","photos":[{"cap":"P5A9814","id":"df7c8ebec9096fbf2714b196320e10b5"},{"cap":"P5A9904","id":"bd6782f18a2184ce6abf41eb968d7f30"},{"cap":"P5A9912","id":"91841b051c8f4ae1294406622e7227ec"}]},{"dessin":"couple","titre":"Vous deux","wit":"Le temps d'un regard, la ville rien qu'à vous.","ton":[140,14],"recit":"Avant de rejoindre les vôtres, une parenthèse à deux : une rue calme, une lumière douce, et ce sourire que vous n'aviez encore montré à personne.","photos":[{"cap":"P5A9468","id":"48a60bc78704c4c3abe7ad4fb20ccdc0"},{"cap":"P5A9475","id":"14ee954e608cc6268aef348aac6b19c6"},{"cap":"P5A9490","id":"f4f68ce3226d7a4252c130ab5fbc2632"}]}]},"religieux":{"prologue":"Avant les fêtes et les grandes toilettes, il y a la parole donnée, devant Dieu et devant les familles. Voici le jour où deux maisons sont devenues une.","chapitres":[{"dessin":"henne","titre":"Les préparatifs","wit":"Le henné sèche, l'amour reste.","ton":[24,34],"recit":"Dans la chambre, les tantes et les cousines ont pris possession des lieux. Le henné a dessiné ses arabesques sur les mains de {m1}, les tissus ont été dépliés avec soin, et chaque parure a trouvé sa place.","photos":["Le henné","La tenue","Les parures"]},{"dessin":"mosquee","titre":"Le takk","wit":"Deux familles, une seule prière.","ton":[190,16],"recit":"À la mosquée, les hommes des deux familles se sont réunis autour de l'imam. Les noix de cola ont circulé, les engagements ont été prononcés, et les mains se sont levées pour les prières qui ont scellé l'union de {m1} et {m2}.","photos":["La mosquée","Les familles réunies","Les prières"]},{"dessin":"famille","titre":"L'accueil","wit":"La teranga a mis les petits plats dans les grands.","ton":[36,30],"recit":"Les invités sont arrivés par vagues, les boubous ont rivalisé d'élégance, et les plats ont circulé sans jamais s'arrêter. Entre les bénédictions des anciens et les rires des enfants, la maison n'a jamais été aussi pleine.","photos":["Les invités","Les bénédictions","Le repas"]},{"dessin":"porte","titre":"Le jebbalé","wit":"On ne se marie pas seule : on entre dans une famille.","ton":[330,18],"recit":"Le soir venu, {m1} a été conduite vers sa nouvelle demeure. Les aînées ont pris la parole, à voix douce, pour lui confier leurs conseils. Un moment grave et tendre, où l'on comprend que l'amour se transmet aussi.","photos":["Le départ","Les conseils des aînées"]}]}},"fondImage":"","voile":0,"flou":6,"photoOuverture":{"cap":"Ouverture","id":"368c33b9f22b10e7de35bfe029071d59","pos":{"x":28.7,"y":18.7,"z":1}},"couv":{"voile":80,"taille":106,"font":"f:c78486d8fc00009478b70b88f5451ef0","amp":"f:c78486d8fc00009478b70b88f5451ef0","perso":[{"v":"f:c78486d8fc00009478b70b88f5451ef0","nom":"Runiga"},{"v":"f:eb816758f173ea01a4af0219b0704dcb","nom":"Cintarini"},{"v":"f:dcb46e6b70b0d376330591c7e89f03ed","nom":"Moralana DEMO"}],"mise":"edito"},"musique":{"id":"92e3ebc5c20775fde75814d4e2ed4aa7","nom":"v12044gd0000d781i9nog65ir5crs5dg","vol":15}},"coffres":[]}</script>
 <input type="file" id="ed-file" accept="image/*" hidden="">
 <script>
 /* Les réglages de la galerie (prénoms, liens, textes, photos, thème) sont dans le bloc « galerie-data » ci-dessus.
@@ -1238,7 +1246,41 @@ function applyCouv() {
   a ? root.style.setProperty("--cover-amp", a) : root.style.removeProperty("--cover-amp");
 }
 let heroP;
+/* --- Musique d'ambiance : démarre au premier geste du visiteur (ouverture), coupable à tout moment --- */
+let audio = null, sonVoulu = true, fadeT = 0, actx = null, gain = null;
+const volCible = () => Math.min(1, (G.musique?.vol ?? 70) / 100);
+/* Sur iPhone et iPad, le volume d'un lecteur audio est bloqué par le système : on passe par Web Audio pour le régler. */
+function graphe() {
+  if (gain || !audio) return;
+  try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; actx = new AC(); const src = actx.createMediaElementSource(audio); gain = actx.createGain(); src.connect(gain); gain.connect(actx.destination); audio.volume = 1; } catch (e) { gain = null; }
+}
+function setVol(v, fondu = 0) {
+  if (!audio) return;
+  if (gain) { const t = actx.currentTime; gain.gain.cancelScheduledValues(t); gain.gain.setValueAtTime(gain.gain.value, t); gain.gain.linearRampToValueAtTime(v, t + Math.max(.05, fondu)); }
+  else { clearInterval(fadeT); if (!fondu) { audio.volume = v; return; } const pas = Math.max(.01, (v - audio.volume) / (fondu * 12)); fadeT = setInterval(() => { audio.volume = Math.max(0, Math.min(v, audio.volume + pas)); if (audio.volume >= v) clearInterval(fadeT); }, 80); }
+}
+const sonBtn = $(".js-son");
+function setupMusique() {
+  const m = G.musique;
+  if (!m || !m.id) { if (audio) { audio.pause(); audio = null; } sonBtn.hidden = true; return; }
+  const src = blobUrl(m.id);
+  if (!audio) { audio = new Audio(); audio.loop = true; audio.preload = "auto"; audio.addEventListener("play", majSon); audio.addEventListener("pause", majSon); }
+  if (!audio.src.endsWith(src)) { audio.src = src; }
+  if (!gain) audio.volume = volCible(); else if (!audio.paused) setVol(volCible());
+  sonBtn.hidden = false; majSon();
+}
+function majSon() { const on = !!audio && !audio.paused; sonBtn.classList.toggle("on", on); sonBtn.setAttribute("aria-label", on ? "Couper la musique" : "Lancer la musique"); }
+function jouer() {
+  if (!audio || !sonVoulu || !audio.paused) return;
+  graphe(); if (actx && actx.state === "suspended") actx.resume().catch(() => {});
+  if (gain) gain.gain.setValueAtTime(0, actx.currentTime); else audio.volume = 0;
+  audio.play().then(() => setVol(volCible(), 2.4)).catch(() => {});
+}
+sonBtn.addEventListener("click", () => { if (!audio) return; if (audio.paused) { sonVoulu = true; jouer(); } else { sonVoulu = false; clearInterval(fadeT); audio.pause(); } });
+["pointerdown", "keydown", "touchstart"].forEach(ev => addEventListener(ev, e => { if (e.target.closest && e.target.closest(".js-son, .ed, .panel")) return; if (opened) jouer(); }, { passive: true }));
+
 function renderHero() {
+  setupMusique();
   applyCouv();
   heroP = reg({ cap: "Ouverture", ...(G.photoOuverture || {}) }, [28, 22], "", "16/9"); all.length = 0; all.push(heroP); heroP.i = 0;
   const cv = couv(), mise = ["pile", "ligne", "edito"].includes(cv.mise) ? cv.mise : "pile";
@@ -1471,6 +1513,13 @@ function renderEditor() {
       <div class="ed-btns"><button type="button" class="chip" data-act="hero-up">${G.photoOuverture ? "Changer la photo" : "Choisir la photo"}</button>${G.photoOuverture ? `<button type="button" class="chip" data-act="crop-reset">Recentrer</button>` : ""}</div>
       ${couvUI()}
     </section>
+    <section><h4>Musique</h4>
+      ${G.musique && G.musique.id ? `<p class="ed-cur">♪ <b>${esc(G.musique.nom || "Morceau")}</b></p>
+      <label class="ed-f"><span>Volume <b class="js-mvv">${G.musique.vol ?? 70} %</b></span><input type="range" id="ed-mv" data-mv="1" min="10" max="100" step="5" value="${G.musique.vol ?? 70}"></label>
+      <div class="ed-btns"><button type="button" class="chip" data-act="son-test">Écouter</button><button type="button" class="chip" data-act="son-up">Changer</button><button type="button" class="chip" data-act="son-del">Retirer</button></div>`
+      : `<div class="ed-btns"><button type="button" class="chip" data-act="son-up">Ajouter une musique</button></div>`}
+      <p class="ed-note">Fichier MP3 ou M4A, idéalement moins de 10 Mo. La musique démarre doucement quand le client ouvre la galerie, et un bouton en haut permet de la couper.</p>
+    </section>
     ${genUI()}
     <section><h4>Textes</h4>
       <label class="ed-f"><span>Prologue (${FORMATS[format]})</span><textarea id="ed-prologue" data-pro="1" rows="3">${esc(R.prologue)}</textarea></label>
@@ -1676,6 +1725,7 @@ edBody.addEventListener("pointerdown", e => {
   f.addEventListener("pointermove", move); f.addEventListener("pointerup", up); f.addEventListener("pointercancel", up);
 });
 function setPath(t) {
+  if (t.dataset.mv) { G.musique.vol = +t.value; const b = $(".js-mvv"); if (b) b.textContent = t.value + " %"; setVol(t.value / 100); changed(false); return null; }
   if (t.dataset.cv) {
     const c = couv(), v = +t.value; c[t.dataset.cv] = v; applyCouv();
     const hv = $(".js-hvv"), cs = $(".js-csv"); if (hv) hv.textContent = c.voile ? c.voile + " %" : "Aucun"; if (cs) cs.textContent = c.taille + " %";
@@ -1710,6 +1760,9 @@ edBody.addEventListener("click", e => {
   if (a === "gen-ch") { runGen(i); return; }
   if (a === "gen-stop") { GEN.ctl?.abort(); return; }
   if (a === "gen-undo") { undoGen(); return; }
+  if (a === "son-up") { pickFiles({ music: true }, false, "audio/*,.mp3,.m4a,.aac,.wav,video/mp4"); return; }
+  if (a === "son-del") { G.musique = null; setupMusique(); renderEditor(); changed(false); setStatus("Musique retirée. Pense à publier.", "ok"); return; }
+  if (a === "son-test") { sonBtn.click(); return; }
   if (a === "hero-up") { pickFiles({ hero: true }, false); return; }
   if (a === "gf-add") {
     const inp = $("#ed-gf"), name = (inp.value || "").replace(/[^A-Za-z0-9 ]/g, "").replace(/\s+/g, " ").trim();
@@ -1745,6 +1798,20 @@ fileIn.addEventListener("change", async () => {
   const files = [...fileIn.files], tg = pickTarget; if (!files.length || !tg) return;
   const api = window.claude?.use ? await claude.use("assets") : null;
   if (!api) { setStatus("L'envoi de photos n'est possible que depuis la page publiée, avec ton compte.", "warn"); return; }
+  if (tg.music) {
+    const f = files[0], ext = ((f.name.match(/\.([a-z0-9]+)$/i) || [])[1] || "").toLowerCase();
+    const type = { mp3: "audio/mpeg", m4a: "audio/mp4", aac: "audio/aac", wav: "audio/wav", ogg: "audio/ogg", mp4: "video/mp4" }[ext] || f.type;
+    if (!type) { setStatus("Format non reconnu : choisis un fichier .mp3 ou .m4a.", "warn"); return; }
+    if (f.size > 20 * 1024 * 1024) { setStatus("Fichier trop lourd (20 Mo maximum). Choisis une version plus légère.", "warn"); return; }
+    setStatus("Envoi de la musique…");
+    let r = null, err = null;
+    for (const t of [type, ...(ext === "m4a" || ext === "aac" ? ["video/mp4"] : [])]) { try { r = await api.upload(new Blob([f], { type: t }), { type: t }); break; } catch (e) { err = e; } }
+    if (!r) { setStatus(`La musique n'a pas pu être envoyée (${err?.code || "erreur"}). Essaie le même morceau en .m4a.`, "warn"); return; }
+    G.musique = { id: r.id, nom: f.name.replace(/\.[^.]+$/, ""), vol: G.musique?.vol ?? 70 };
+    setupMusique(); renderEditor(); changed(false);
+    setStatus("Musique ajoutée. Clique sur « Écouter » pour l'essayer, puis publie.", "ok");
+    return;
+  }
   if (tg.font) {
     const f = files[0], ext = ((f.name.match(/\.([a-z0-9]+)$/i) || [])[1] || "").toLowerCase();
     const type = { ttf: "font/ttf", otf: "font/otf", woff: "font/woff", woff2: "font/woff2" }[ext];
@@ -1784,8 +1851,9 @@ async function exportSite() {
     const ids = new Set(), add = p => p && typeof p === "object" && p.id && ids.add(p.id);
     add(G.photoOuverture); if (G.fondImage) ids.add(G.fondImage);
     Object.values(G.recits).forEach(r => r.chapitres.forEach(c => c.photos.forEach(add)));
+    if (G.musique && G.musique.id) ids.add(G.musique.id);
     const c = G.couv || {}; [c.font, c.amp].forEach(v => typeof v === "string" && v.startsWith("f:") && ids.add(v.slice(2)));
-    const slug = slugOf(), zip = new JSZip(), dir = zip, media = {}, EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif", "font/otf": "otf", "font/ttf": "ttf", "font/woff": "woff", "font/woff2": "woff2" };
+    const slug = slugOf(), zip = new JSZip(), dir = zip, media = {}, EXT = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif", "font/otf": "otf", "font/ttf": "ttf", "font/woff": "woff", "font/woff2": "woff2", "audio/mpeg": "mp3", "audio/mp3": "mp3", "audio/mp4": "m4a", "audio/x-m4a": "m4a", "audio/aac": "aac", "audio/wav": "wav", "audio/x-wav": "wav", "audio/ogg": "ogg", "video/mp4": "mp4" };
     let n = 0;
     for (const id of ids) {
       setStatus(`Récupération des fichiers… ${++n} sur ${ids.size}`);
@@ -1928,6 +1996,7 @@ function playIntro() {
 function openIntro() {
   if (opened) return; opened = true;
   timers.forEach(clearTimeout); timers = [];
+  jouer();
   stage.classList.add("opening");
   const t = THEMES[theme].t;
   later(openingBurst, t.petals);
