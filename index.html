@@ -2,45 +2,32 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Votre galerie de mariage</title>
 <style>
-  :root { color-scheme: dark; }
-  html, body { margin: 0; height: 100%; background: #0D1320; color: #F2EFEA; font-family: Georgia, "Times New Roman", serif; }
-  main { min-height: 100%; display: grid; place-items: center; text-align: center; padding: 24px; box-sizing: border-box; }
-  h1 { font-weight: 400; font-size: clamp(26px, 6vw, 40px); margin: 0 0 12px; letter-spacing: .02em; }
-  p { margin: 0; color: #B9C2D0; font-size: 16px; line-height: 1.6; }
+  html, body { margin: 0; height: 100%; background: #0D1320; color: #F2EFEA; font-family: Georgia, serif; overflow: hidden; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  main { height: 100%; display: grid; place-items: center; text-align: center; padding: 24px; box-sizing: border-box; }
+  h1 { font-weight: 400; font-size: clamp(26px, 6vw, 40px); margin: 0 0 12px; }
+  p { margin: 0; color: #B9C2D0; line-height: 1.6; }
   a { color: #E8C987; }
-  .dot { width: 10px; height: 10px; border-radius: 50%; background: #E8C987; margin: 0 auto 22px; animation: p 1s ease-in-out infinite; }
-  @keyframes p { 50% { opacity: .25; transform: scale(.6); } }
 </style>
 </head>
 <body>
-<main><div>
-  <div class="dot" id="dot"></div>
-  <h1 id="t">Votre galerie s'ouvre…</h1>
-  <p id="m">Un instant, s'il vous plaît.</p>
-</div></main>
 <script>
-/* Adresse de la galerie sur Claude (ne pas changer sauf si la galerie change d'adresse) */
 const GALERIE = "https://claude.ai/artifact/HE9DFhNeVuFVYrVnhCqN5Z";
-
-/* Facultatif : des noms jolis pour certains couples.
-   Exemple : galerie.atbvisual.com/mariama-nasser  ->  le code de la galerie.
-   Ajoute une ligne par couple :  "nom-du-lien": "gxxxxxxxxxxxxxxxxxxx", */
-const NOMS = {
-};
-
 const TOKEN = /^g[a-z0-9]{19}$/;
-const brut = (location.pathname.replace(/^\/+|\/+$/g, "") || location.hash.slice(1)).toLowerCase();
-const code = TOKEN.test(brut) ? brut : NOMS[brut];
-if (code && TOKEN.test(code)) {
-  location.replace(GALERIE + "#" + code);
+const brut = (location.hash.slice(1) || location.pathname.replace(/^\/+|\/+$/g, "")).toLowerCase();
+if (TOKEN.test(brut)) {
+  const f = document.createElement("iframe");
+  f.src = GALERIE + "#" + brut;
+  f.title = "Galerie de mariage";
+  f.allow = "autoplay; fullscreen; clipboard-write";
+  f.allowFullscreen = true;
+  document.body.appendChild(f);
 } else {
-  document.getElementById("dot").remove();
-  document.getElementById("t").textContent = "Galerie introuvable";
-  document.getElementById("m").innerHTML = 'Vérifiez le lien reçu, ou contactez votre photographe sur <a href="https://atbvisual.com">atbvisual.com</a>.';
+  document.body.innerHTML = '<main><div><h1>Galerie introuvable</h1><p>Vérifiez le lien reçu, ou contactez votre photographe sur <a href="https://atbvisual.com">atbvisual.com</a>.</p></div></main>';
 }
 </script>
 </body>
